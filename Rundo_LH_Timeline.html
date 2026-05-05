@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rundo ↔ Légió Hungária — Relationship Timeline</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f0f0f;
+    color: #d8d8d8;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  #header {
+    background: #1a1a1a;
+    border-bottom: 2px solid #8b0000;
+    padding: 22px 40px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.01em;
+  }
+  #header p {
+    font-size: 10.5px;
+    color: #666;
+    margin-top: 3px;
+  }
+  #header-right {
+    font-size: 10px;
+    color: #555;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ── FILTERS ── */
+  #filters {
+    background: #141414;
+    border-bottom: 1px solid #222;
+    padding: 8px 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 73px;
+    z-index: 99;
+  }
+  #filters label { font-size: 10px; color: #555; margin-right: 2px; }
+  .fbtn {
+    padding: 3px 11px;
+    border-radius: 3px;
+    border: 1px solid #2e2e2e;
+    background: #1a1a1a;
+    color: #888;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: all 0.15s;
+  }
+  .fbtn.active { color: #ddd; border-color: #666; background: #222; }
+  .fbtn:hover { border-color: #444; color: #bbb; }
+  .fbtn .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── MAIN LAYOUT ── */
+  #content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+  }
+
+  /* ── YEAR MARKER ── */
+  .year-marker {
+    margin: 40px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .year-marker h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #333;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+  .year-marker .year-line {
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  /* ── TIMELINE ENTRY ── */
+  .entry {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .entry-left {
+    width: 110px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-top: 14px;
+  }
+  .entry-date {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+  }
+  .entry-date strong {
+    display: block;
+    font-size: 12px;
+    color: #777;
+  }
+
+  /* vertical spine */
+  .entry-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 24px;
+  }
+  .entry-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #0f0f0f;
+    margin-top: 16px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .entry-vline {
+    flex: 1;
+    width: 1px;
+    background: #222;
+    margin-top: 2px;
+  }
+
+  .entry-card {
+    flex: 1;
+    background: #161616;
+    border: 1px solid #242424;
+    border-radius: 5px;
+    padding: 14px 18px;
+    transition: border-color 0.15s;
+  }
+  .entry-card:hover { border-color: #333; }
+
+  .entry-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .entry-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e0e0e0;
+    line-height: 1.3;
+  }
+  .badge-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .badge {
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .badge-physical { background: #3d1a1a; color: #ff8080; border: 1px solid #5c2020; }
+  .badge-online   { background: #1a2c3d; color: #80b8ff; border: 1px solid #204060; }
+  .badge-context  { background: #2a2a1a; color: #d4c060; border: 1px solid #4a4020; }
+  .badge-new      { background: #1a3d1a; color: #80ff80; border: 1px solid #205c20; font-size: 8px; }
+
+  .entry-body {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .entry-body p + p { margin-top: 6px; }
+  .entry-body strong { color: #ccc; }
+  .entry-body em { color: #999; font-style: italic; }
+
+  .entry-sources {
+    border-top: 1px solid #1e1e1e;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 10px;
+    color: #555;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .entry-sources span { color: #444; }
+  .source-chip {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 2px;
+    padding: 1px 6px;
+    color: #666;
+    font-size: 9.5px;
+  }
+  .source-chip.new { border-color: #203020; color: #508050; }
+
+  .entry-note {
+    background: #0d1a0d;
+    border-left: 2px solid #2a4a2a;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #6a8a6a;
+    font-style: italic;
+  }
+
+  /* ── SUMMARY BOX ── */
+  #summary {
+    background: #161616;
+    border: 1px solid #8b0000;
+    border-radius: 5px;
+    padding: 18px 22px;
+    margin-bottom: 40px;
+  }
+  #summary h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 12px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .summary-stat {
+    text-align: center;
+  }
+  .summary-stat .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #8b0000;
+    line-height: 1;
+  }
+  .summary-stat .lbl {
+    font-size: 10px;
+    color: #555;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── HIDDEN ── */
+  .entry.hidden { display: none; }
+
+  /* ── CONFIDENCE ── */
+  .conf {
+    font-size: 9px;
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 2px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .conf-high { background: #1a2a1a; color: #5a9a5a; }
+  .conf-med  { background: #2a2a1a; color: #9a8a3a; }
+  .conf-low  { background: #2a1a1a; color: #9a5a5a; }
+
+  /* scroll target offset */
+  .scroll-anchor { scroll-margin-top: 130px; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div>
+    <h1>Robert Rundo ↔ Légió Hungária — Relationship Timeline</h1>
+    <p>Physical meetings · Telegram communications · Organizational outputs · 2018–2025</p>
+  </div>
+  <div id="header-right">
+    Sources: ADL · RFERL · LH Telegram exports · Bellingcat<br>
+    SubDisinfo Research · April 2026
+  </div>
+</div>
+
+<div id="filters">
+  <label>FILTER:</label>
+  <button class="fbtn active" data-filter="all">All events</button>
+  <button class="fbtn" data-filter="physical">
+    <span class="dot" style="background:#ff6060"></span> Physical meetings
+  </button>
+  <button class="fbtn" data-filter="online">
+    <span class="dot" style="background:#6090ff"></span> Online / Telegram
+  </button>
+  <button class="fbtn" data-filter="context">
+    <span class="dot" style="background:#d4c060"></span> Context / Background
+  </button>
+</div>
+
+<div id="content">
+
+  <!-- SUMMARY -->
+  <div id="summary">
+    <h3>Relationship at a glance</h3>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="num">3+</div>
+        <div class="lbl">Confirmed physical meetings</div>
+      </div>
+      <div class="summary-stat">
+        <div class="num">6</div>
+        <div class="lbl">Years of documented contact</div>
+      </div>
+      <div class="summary-stat">
+        <div class="num">4</div>
+        <div class="lbl">Countries on 2020 circuit</div>
+      </div>
+      <div class="summary-stat">
+        <div class="num">2025</div>
+        <div class="lbl">AC Hungária launch — relationship's organizational output</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2018 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2018">
+    <h2>2018</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Apr 2018</strong>Ostriz, Germany</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">RAM European Tour — Schild und Schwert, Germany</div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical</span>
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo, Ben Daley, and Robert Smithson travel to Ostriz for the Schild und Schwert (Shield and Sword) Festival on April 20 — Adolf Hitler's birthday. This is RAM's inaugural European tour, explicitly framed as an effort to "bridge the gap between the two nationalist scenes." Pre-dates formal contact with LH but establishes the European networking pattern Rundo will repeat in 2020.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">ADL RAM Backgrounder</span>
+        <span class="source-chip">ProPublica/Frontline</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Apr 27, 2018</strong>Kyiv, Ukraine</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Rundo fights at Reconquista Club; meets Nikitin/Kapustin</div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical</span>
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo fights in a White Rex/Kapustin MMA event at the Reconquista Club in Kyiv. Denis Nikitin (Kapustin) is present. Rundo gets the White Rex Viking warrior logo tattooed on his right shin with "fanatic" below; gets "8" tattooed on each shoulder (88 = HH). RAM begins importing White Rex T-shirts for sale through Right Brand Clothing — the first documented commercial integration between the US and European networks.</p>
+        <p>Rundo also meets Greg Johnson (Counter-Currents Publishing) at this event. This Kyiv meeting is the organizational origin point for the Active Club network — the White Rex model becomes Rundo's template.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">ProPublica/Frontline</span>
+        <span class="source-chip">RFERL / Christopher Miller</span>
+        <span class="source-chip">Nissen et al. (2022)</span>
+        <span class="source-chip">Bundestag 19/9406</span>
+      </div>
+      <div class="entry-note">Relevance to LH: Kapustin's FEA ecosystem and LH's FEA founding are downstream of the same organizational lineage established here.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2019 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2019">
+    <h2>2019</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Apr 20, 2019</strong>Sofia, Bulgaria</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Fortress Europe Alliance founded — LH and BNS co-found in Sofia</div>
+        <div class="badge-row">
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>LH co-founds the Fortress Europe Alliance in Sofia, Bulgaria — the founding conference is organized in coordination with BNS (Bulgarian National Union), LH's FEA co-founder. The date (April 20) is not incidental. This creates the pan-European organizational infrastructure that will connect LH to the full network Rundo moves through in 2020.</p>
+        <p>BNS is notably both LH's FEA founding partner and the organizer of the Lukov March that Rundo will attend in February 2020 — the same Bulgarian node serves both networks simultaneously.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (founding statement)</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2020 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2020">
+    <h2>2020</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="physical">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Feb 2020</strong>Sofia, Bulgaria</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#ff6060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Lukov March, Sofia <span class="conf conf-high">High confidence</span></div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical</span>
+          <span class="badge badge-new">ADL confirmed</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo and Robert Smithson attend the Lukov March in Sofia, Bulgaria — an annual neo-Nazi procession organized by BNS (Bulgarian National Union) honoring Hristo Lukov, a Nazi collaborator. Attendees include white supremacists from Germany, France, Hungary, Bulgaria, Romania, and Scandinavia.</p>
+        <p><strong>BNS double role:</strong> BNS organized this march AND co-founded LH's Fortress Europe Alliance in 2019. The same Bulgarian organization is simultaneously Rundo's entry point into Eastern European far-right events and LH's primary transnational partner. Rundo's participation in the Lukov march was the subject of the first documentary released by Media2Rise.</p>
+        <p>This is the opening leg of Rundo's February 2020 Eastern European circuit: Sofia → Budapest → Belgrade.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip new">ADL RAM Backgrounder ★ new detail</span>
+        <span class="source-chip">RFERL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="physical">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Feb 2020</strong>Budapest, Hungary</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#ff6060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Festung Budapest concert + Day of Honour <span class="conf conf-high">High confidence</span></div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical — confirmed</span>
+          <span class="badge badge-new">ADL detail added</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo and Robert Smithson travel to Budapest as the second leg of the February 2020 circuit. The ADL identifies two distinct events attended:</p>
+        <p><strong>1. Festung Budapest</strong> — described by ADL as a "neo-Nazi concert." This is the musical/cultural evening component of the Festung Budapest event cluster, separate from the Day of Honour commemoration.</p>
+        <p><strong>2. Day of Honour (Becsület Napja)</strong> — organized by Hungarian Hammerskins, commemorating the 75th anniversary of German and Hungarian forces killed by the Soviet Army during the 1945 Siege of Budapest (the "Kitörés"). RFERL confirms Rundo's Budapest presence before he continued to Sofia on the same route.</p>
+        <p>LH's own 2023 Telegram post later references this visit: <em>"Rob participated in the Day of Honour a few years ago."</em> This is the only confirmed direct Rundo–LH physical contact publicly acknowledged by LH — though the training camp photo (see 2023) confirms at least one additional meeting.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip new">ADL RAM Backgrounder ★ Festung Budapest concert detail</span>
+        <span class="source-chip">ADL (Day of Honour)</span>
+        <span class="source-chip">RFERL</span>
+        <span class="source-chip">LH Telegram 2023 (self-confirmation)</span>
+      </div>
+      <div class="entry-note">Note: LH's role in the Festung Budapest ecosystem at this time is established. Whether Rundo had direct contact with LH members at the event vs. being in the same space is not confirmed by primary sources. The 2023 LH post says he "participated in the Day of Honour" — not specifically that he met LH leadership, though the training camp photo implies a relationship that was in-person and operational.</div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="physical">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Feb 2020</strong>Belgrade, Serbia</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#ff6060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Belgrade — alleged Kormilo meeting <span class="conf conf-med">Medium confidence</span></div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical</span>
+          <span class="badge badge-new">ADL — new detail</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Third leg of the February 2020 circuit. ADL states Rundo and Smithson traveled to Belgrade and "allegedly met with members of Kormilo, a radical Serbian nationalist organization." The "allegedly" reflects ADL's sourcing caveat — not confirmed by primary documentation at the same level as Budapest.</p>
+        <p><strong>Relevance to LH:</strong> LH has its own documented Serbian bilateral relationship with Club 451 (Belgrade). The same Serbian far-right geography that Rundo moved through in 2020 is where LH has built its own partnership infrastructure. These are not necessarily the same organizations, but it confirms that Budapest → Belgrade is a standard circuit for this network — not an accident of travel logistics.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip new">ADL RAM Backgrounder ★ new detail (alleged)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Late 2020</strong></div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Rundo introduces "Active Clubs" concept</div>
+        <div class="badge-row">
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo publishes the founding "White Nationalism 3.0" framework essay in December 2020, introducing the Active Club model. The model is explicitly built on the White Rex/KdN template he observed in Europe in 2018 and deepened through his Eastern European presence in 2020. LH's "militant conservatism" framing maps almost exactly onto the WN 3.0 framework — decentralized, lifestyle-integrated, metapolitical, physical. The conceptual alignment between LH and the incoming AC model predates any formal relationship.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">Will2Rise Substack</span>
+        <span class="source-chip">ADL Active Club backgrounder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2021 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2021">
+    <h2>2021</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Jan 2021</strong></div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Active Club Podcast — Rundo + Nikitin co-host</div>
+        <div class="badge-row">
+          <span class="badge badge-online">Online</span>
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Active Club Podcast launches co-hosted by Rundo and Denis Nikitin (Kapustin), announced on White Powder channel: <em>"Two notorious nationalists, one from America (Robert Rundo, founder of Rise Above Movement) and one from Russia (Denis Nikitin)."</em> This publicly brands the new US network alongside its European ideological predecessor. LH is already operating in Nikitin's broader ecosystem through FEA connections.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">Nikitin Channel Analysis</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2022–2022 gap ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2022">
+    <h2>2022</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>2022</strong></div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Documentation gap — contact likely continues</div>
+        <div class="badge-row">
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>No specific Rundo–LH interactions documented for 2021–2022 in the available source record. The LH training camp photo published in October 2023 shows Rundo at an LH camp — this meeting could have occurred during this period. LH is active in its FEA network and Betyársereg partnership during this period. Rundo is based in Eastern Europe and continues producing Media2Rise content. The absence of documentation for this window should not be read as absence of contact.</p>
+        <p>Also in 2022: NPD rebrands as Die Heimat (LH's FEA partner). LH congratulatory video plays at congress. Kúria upholds Day of Honour march bans (two decisions). LH adapts to multi-format event structure.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram exports</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2023 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2023">
+    <h2>2023</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="physical">
+    <div class="entry-left">
+      <div class="entry-date"><strong>2023</strong>(date unspecified)</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#ff6060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Rundo at LH Nationalist Sport Camp <span class="conf conf-high">High confidence</span></div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical — confirmed</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>When Rundo is arrested in Bucharest in October 2023, LH's Telegram channel posts solidarity messages including a <strong>photograph of Rundo taken at one of LH's Nationalist Sport Camps</strong>. The photograph is the primary evidence: LH was not posting a generic archive image — it was documenting Rundo's presence at their controlled, invitation-only training infrastructure.</p>
+        <p>LH's Nationalist Sport Camps are multi-day events combining physical training (strength, endurance, combat sports) with ideological content. Invitation-based. Rundo's presence at a camp — rather than just a public commemoration like the Day of Honour — indicates a qualitatively deeper operational relationship. He was inside LH's internal community, not just at a shared event with hundreds of attendees.</p>
+        <p>Exact year of the camp photo is not specified in the Telegram record. Given the 2022–2023 gap in documentation, it most likely falls in that window, but could be earlier.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (October 2023 solidarity post)</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+      <div class="entry-note">Analytical significance: The Day of Honour (2020) could be explained as Rundo being in the same space as LH in a large public event. The training camp photo cannot. It confirms Rundo was embedded in LH's internal community at some point.</div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>2023</strong>LH main channel</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">LH publicly names itself Rundo's "Hungarian equivalent"</div>
+        <div class="badge-row">
+          <span class="badge badge-online">Online / Telegram</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>LH's main Telegram channel publishes the most explicit statement of the relationship to date: <em>"In Hungary, the closest equivalent is Légió Hungária, who maintain a good relationship with Rob, who participated in the Day of Honour a few years ago."</em></p>
+        <p>This is self-identification by LH as the de facto Hungarian Active Club equivalent, published publicly. It does three things simultaneously: (1) positions LH within the AC ecosystem without formally rebranding; (2) confirms the Day of Honour 2020 physical contact; (3) signals to the AC network internationally that Hungary has an affiliated organization.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (main channel, 2023)</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Apr 2023</strong>Budapest</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">FEA Budapest Summit — full transnational far-right convergence</div>
+        <div class="badge-row">
+          <span class="badge badge-context">Context</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>LH hosts the FEA Budapest Summit. Attendees from Bulgaria, Germany, Czech Republic, Switzerland, Poland, France, and Russia (observer). Russian Center publishes congratulatory essay calling FEA "a model for resisting globalist values." Swiss org admitted as candidate member. This is the peak of LH's institutional prestige within the transnational far right — and it occurs in the same year as Rundo's arrest, the solidarity post with the training camp photo, and the "Hungarian equivalent" declaration. The events of 2023 cement LH's centrality on every axis simultaneously.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram</span>
+        <span class="source-chip">AutonomPL report</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Oct 2023</strong>Bucharest → Budapest</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Rundo arrested in Bucharest — LH solidarity posts with training camp photo</div>
+        <div class="badge-row">
+          <span class="badge badge-online">Online / Telegram</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo is arrested in Bucharest, Romania, and extradited to the US. LH's Telegram channel posts solidarity messages framing his arrest as political persecution, and crucially includes the training camp photograph — the most operationally significant piece of documentation in the entire Rundo–LH record because it proves in-person contact at an internal LH event.</p>
+        <p>The solidarity framing treats Rundo as a comrade in legal jeopardy, not a distant ideological figure. The use of the camp photo specifically — rather than a more generic image — is deliberate: LH is signaling to its followers that the relationship is real and close.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (October 2023)</span>
+        <span class="source-chip">US DOJ (extradition)</span>
+        <span class="source-chip">ADL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2024 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2024">
+    <h2>2024</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Mar 2024</strong>LH channels</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Sustained "Free Rob" campaign — Vesprém solidarity action</div>
+        <div class="badge-row">
+          <span class="badge badge-online">Online / Telegram</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>LH posts multiple solidarity messages on its main channel during Rundo's pre-trial detention: <em>"Freedom for all nationalists!"</em> Most significantly, LH documents a <strong>divisional action in Vesprém</strong> carried out explicitly <em>"in support of Rob Rundo."</em> This converts online solidarity into street-level activism — LH physically mobilizes around Rundo's case. Vesprém is a mid-sized Hungarian city, indicating this is a coordinated local chapter action rather than a Budapest headquarters gesture.</p>
+        <p>Simultaneously, Béla Incze's personal channel (@InczeBelaLegionarius) re-posts Rundo's own writings with personal commentary. This is Incze engaging with Rundo's intellectual output at the individual level — reading, annotating, and amplifying his essays to his own followers. It reflects an ideological peer relationship, not just organizational affiliation.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (main channel)</span>
+        <span class="source-chip">Incze personal channel (@InczeBelaLegionarius)</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="physical">
+    <div class="entry-left">
+      <div class="entry-date"><strong>2024 ×2</strong>Hungary</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#ff6060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Pennsylvania Active Club — two Hungary visits <span class="conf conf-high">High confidence</span></div>
+        <div class="badge-row">
+          <span class="badge badge-physical">Physical</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Pennsylvania Active Club (@PAxActiveClub) members visit Hungary twice in 2024. The first visit is described by LH as an "exchange of experience" to learn Hungarian culture and history. A second visit by the same member is documented later that year. These are PA AC members operating within Rundo's network, not Rundo personally — but they represent the relationship becoming <em>operationally concrete</em> rather than merely ideological.</p>
+        <p>Incze captions a photograph from one of the visits <em>"Conquerors, not thieves"</em> and tags <strong>@PAxActiveClub, @ActiveClubXIV, and @will2riseclothing</strong> with hashtags <strong>#ActiveClub #PennsylvaniaActiveClub #W2R.</strong> The triple-tag explicitly links LH to the full AC commercial-ideological ecosystem in a single post.</p>
+        <p>This follows the standard AC international expansion pattern: established nationalist organization (LH) serves as the local bridge → delegation visits → formal chapter launch follows.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram</span>
+        <span class="source-chip">Incze personal channel</span>
+        <span class="source-chip">GPAHE 2025 AC list</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="context">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Sep 2024</strong>US courts</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#d4c060"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Rundo pleads guilty — released December 2024</div>
+        <div class="badge-row"><span class="badge badge-context">Context</span></div>
+      </div>
+      <div class="entry-body">
+        <p>Rundo pleads guilty in September 2024 to conspiracy to riot (connection with 2018 California political rally assaults). Released December 2024 after sentencing. ADL notes release. The legal resolution doesn't visibly dampen LH's relationship — within months, the mutual endorsement with W2R resumes publicly.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">US DOJ</span>
+        <span class="source-chip">ADL RAM Backgrounder (updated)</span>
+        <span class="source-chip">LA Times</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 2025 ═══════════ -->
+  <div class="year-marker scroll-anchor" id="y2025">
+    <h2>2025</h2><div class="year-line"></div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>Apr 2025</strong>Telegram</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">W2R Shop mutual endorsement: "Support from Hungary 🫡 @legiohungaria"</div>
+        <div class="badge-row"><span class="badge badge-online">Online / Telegram</span></div>
+      </div>
+      <div class="entry-body">
+        <p>Will2Rise Shop's Telegram channel posts "Support from Hungary 🫡 @legiohungaria" — directly naming LH in a commercial endorsement post. This is the W2R brand (Rundo's merchandise and lifestyle infrastructure) publicly affiliating with LH. The post reflects the AC ecosystem's standard pattern of integrating ideological community and clothing brand into a single identity: the solidarity is commercial, ideological, and social simultaneously. Rundo is recently released from custody at this point.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">W2R Shop Telegram (April 2025)</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry" data-type="online">
+    <div class="entry-left">
+      <div class="entry-date"><strong>May 2025</strong>Hungary</div>
+    </div>
+    <div class="entry-spine">
+      <div class="entry-dot" style="background:#6090ff"></div>
+      <div class="entry-vline"></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-top">
+        <div class="entry-title">Active Club Hungária launches — "Common path, common goal"</div>
+        <div class="badge-row">
+          <span class="badge badge-online">Online / Telegram</span>
+          <span class="badge badge-context">Organizational output</span>
+        </div>
+      </div>
+      <div class="entry-body">
+        <p>Active Club Hungária (@achungaria) launches in Hungary. Both LH's main channel and Incze's personal channel welcome it with the framing <em>"Common path, common goal."</em> AC Hungária's founding statement names cooperation with "all other Active Clubs in Europe and anywhere else in the world" as a core mission.</p>
+        <p>This is the organizational output of everything documented above. The sequence — Day of Honour 2020 (Rundo in LH's ecosystem) → training camp (Rundo inside LH's internal community) → 2023 "Hungarian equivalent" declaration → PA AC visits 2024 → AC Hungária launch 2025 — follows the standard AC international expansion pattern exactly. LH served as the bridge organization; it did not rebrand itself but instead incubated a parallel Hungarian AC brand from within its existing infrastructure.</p>
+        <p>The relationship between Rundo and LH is now institutionalized: AC Hungária is the organizational heir of the contact that began at the Day of Honour in February 2020.</p>
+      </div>
+      <div class="entry-sources">
+        <span>Sources:</span>
+        <span class="source-chip">LH Telegram (main channel)</span>
+        <span class="source-chip">Incze personal channel</span>
+        <span class="source-chip">GPAHE 2025 AC list</span>
+        <span class="source-chip">SubDisinfo Research</span>
+      </div>
+      <div class="entry-note">Analytical conclusion: The launch of AC Hungária is the clearest evidence that the Rundo–LH relationship was not merely ideological affinity or mutual amplification — it was a working organizational partnership with a concrete institutional output.</div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+// ── FILTER LOGIC ──
+const entries = document.querySelectorAll('.entry');
+document.querySelectorAll('.fbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    entries.forEach(e => {
+      if (filter === 'all' || e.dataset.type === filter) {
+        e.classList.remove('hidden');
+      } else {
+        e.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
